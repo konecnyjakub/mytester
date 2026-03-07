@@ -92,7 +92,7 @@ final class PHPTTestCaseTest extends TestCase
             new PhptRunner(new Parser(), new PhpRunner()),
             new TestsFolderProvider($folder)
         );
-        $testCase->setEventDispatcher($eventDispatcher);
+        $testCase->eventDispatcher = $eventDispatcher;
         return $testCase;
     }
 }

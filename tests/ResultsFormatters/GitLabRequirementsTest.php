@@ -25,13 +25,13 @@ final class GitLabRequirementsTest extends TestCase
         $listener->addSubscriber($outputFormatter);
         $eventDispatcher = new EventDispatcher($listener);
         $testCase1 = new TestCaseOne();
-        $testCase1->setEventDispatcher($eventDispatcher);
+        $testCase1->eventDispatcher = $eventDispatcher;
         $testCase1->run();
         $testCase2 = new TestCaseTwo();
-        $testCase2->setEventDispatcher($eventDispatcher);
+        $testCase2->eventDispatcher = $eventDispatcher;
         $testCase2->run();
         $testCase3 = new TestCaseThree();
-        $testCase3->setEventDispatcher($eventDispatcher);
+        $testCase3->eventDispatcher = $eventDispatcher;
         $testCase3->run();
         $result = $outputFormatter->render();
         $this->assertMatchesFile(__DIR__ . "/requirements_output.json", $result);
