@@ -33,7 +33,7 @@
         "micheh/phpcs-gitlab": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-deprecation-rules": "^2.0",
-        "konecnyjakub/phpt-runner": "^0.4",
+        "konecnyjakub/phpt-runner": "^0.5",
         "psr/log": "^3.0"
     },
     "suggest": {
@@ -49,7 +49,7 @@
         "nette/application": "<3.2",
         "nette/security": "<3.2.2",
         "composer/semver": "<3.0",
-        "konecnyjakub/phpt-runner": "<0.4"
+        "konecnyjakub/phpt-runner": "<0.5"
     },
     "autoload": {
         "psr-4": {
