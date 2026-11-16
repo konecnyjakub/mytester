@@ -49,7 +49,8 @@ final class Job
         public array $onAfterExecute = [],
         public readonly string $dataSetName = "",
         public readonly bool $reportDeprecations = true,
-        public readonly int $maxRetries = 0
+        public readonly int $maxRetries = 0,
+        public readonly ?RetryStrategy $retryStrategy = new UntilSuccessRetryStrategy()
     ) {
         if (count($this->onAfterExecute) > 0) {
             trigger_error("Using " . self::class . "::]\$onAfterExecute is deprecated, add a listener for event " . Events\TestJobFinished::class . " instead", E_USER_DEPRECATED);
@@ -191,7 +192,10 @@ final class Job
                 $this->totalTime = (int) Timer::read($timerName, Timer::FORMAT_PRECISE);
             }
             $this->result = JobResult::fromJob($this);
-            if ($this->result !== JobResult::FAILED) {
+            if (
+                $this->retryStrategy === null ||
+                !$this->retryStrategy->shouldRetry($attemptNumber, $this->maxRetries, $this->result)
+            ) {
                 break;
             }
         }
