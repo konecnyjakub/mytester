@@ -1,5 +1,6 @@
 Version 8.5.0-dev
 - added option to repeat a test until it fails
+- added support for GitLab requirements (as results formatter)
 
 Version 8.4.0
 - allowed setting base url for Nette\Application\LinkGenerator from Nette DIC extension

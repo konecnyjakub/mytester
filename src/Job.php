@@ -5,6 +5,9 @@ namespace MyTester;
 
 use Ayesh\PHP_Timer\Timer;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use ReflectionFunction;
+use ReflectionFunctionAbstract;
+use ReflectionMethod;
 use Throwable;
 use TypeError;
 
@@ -108,6 +111,26 @@ final class Job
     public function setEventDispatcher(EventDispatcherInterface $eventDispatcher): void
     {
         $this->eventDispatcher = $eventDispatcher;
+    }
+
+    /**
+     * @internal
+     */
+    public function getCallbackReflection(): ?ReflectionFunctionAbstract
+    {
+        /** @var callable&array{0: class-string, 1: string} $callback */
+        $callback = $this->callback;
+        if (is_array($callback)) {
+            if (!is_subclass_of($callback[0], TestCase::class)) {
+                return null;
+            }
+            return new ReflectionMethod($callback[0], $callback[1]);
+        }
+        if (is_string($callback) && str_contains($callback, "::")) {
+            return new ReflectionMethod(...explode("::", $callback));
+        } else {
+            return new ReflectionFunction($callback);
+        }
     }
 
     /**
