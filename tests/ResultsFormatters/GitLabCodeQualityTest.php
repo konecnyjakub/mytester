@@ -38,7 +38,7 @@ final class GitLabCodeQualityTest extends TestCase
         $result = $outputFormatter->render();
         $result = (string) preg_replace('/"fingerprint":"[a-zA-Z0-9]+"/', '"fingerprint":"xyz"', $result);
         $result = str_replace(
-            "tests\\ResultsFormatters\\",
+            'tests\\ResultsFormatters\\',
             "tests/ResultsFormatters/",
             $result
         ); // this is necessary on Windows
