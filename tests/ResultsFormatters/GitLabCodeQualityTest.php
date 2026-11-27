@@ -37,7 +37,11 @@ final class GitLabCodeQualityTest extends TestCase
         $testCase3->run();
         $result = $outputFormatter->render();
         $result = (string) preg_replace('/"fingerprint":"[a-zA-Z0-9]+"/', '"fingerprint":"xyz"', $result);
-        $result = (string) str_replace("\\", "/", $result);
+        $result = str_replace(
+            "tests//ResultsFormatters//",
+            "tests/ResultsFormatters/",
+            $result
+        ); // this is necessary on Windows
         $this->assertMatchesFile(__DIR__ . "/codequality_output.json", $result);
     }
 
