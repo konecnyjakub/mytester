@@ -1,6 +1,7 @@
 Version 8.5.0-dev
 - added option to repeat a test until it fails
-- added support for GitLab requirements (as results formatter)
+- added support for GitLab requirements and code quality report (as results formatter)
+- added events TestIncomplete and TestFinishedWithoutAssertions
 
 Version 8.4.0
 - allowed setting base url for Nette\Application\LinkGenerator from Nette DIC extension

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace MyTester;
 
 use Konecnyjakub\EventDispatcher\EventSubscriber;
+use MyTester\Events\TestFinishedWithoutAssertions;
 
 final class JobEvents implements EventSubscriber
 {
@@ -25,6 +26,7 @@ final class JobEvents implements EventSubscriber
         /** @var callable&array{0: TestCase, 1: string} $callback */
         if ($callback[0]->shouldCheckAssertions($callback[1]) && $event->job->totalAssertions === 0) {
             echo "Warning: No assertions were performed.\n";
+            $callback[0]->eventDispatcher->dispatch(new TestFinishedWithoutAssertions($event->job));
         }
     }
 }

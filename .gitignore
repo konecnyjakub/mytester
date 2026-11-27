@@ -18,3 +18,4 @@ temp/
 /phpstan.json
 /phpcs.json
 /requirements.json
+/gl-code-quality-mytester.json
