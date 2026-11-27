@@ -18,6 +18,7 @@ final class Helper
         "tap" => Tap::class,
         "testdox" => TestDox::class,
         "gitlab-requirements" => GitLabRequirements::class,
+        "gitlab-codequality" => GitLabCodeQuality::class,
     ];
 
     private function __construct()

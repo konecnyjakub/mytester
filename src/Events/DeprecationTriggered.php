@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace MyTester\Events;
 
+use MyTester\Job;
+
 /**
  * Triggers when a deprecation is triggered in a test
  *
@@ -10,7 +12,11 @@ namespace MyTester\Events;
  */
 final readonly class DeprecationTriggered
 {
-    public function __construct(public string $message, public string $fileName, public int $fileLine)
-    {
+    public function __construct(
+        public string $message,
+        public string $fileName,
+        public int $fileLine,
+        public ?Job $source = null
+    ) {
     }
 }

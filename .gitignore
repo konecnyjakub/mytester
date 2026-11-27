@@ -18,6 +18,7 @@ temp/
 /phpstan.json
 /phpcs.json
 /requirements.json
+/gl-code-quality-mytester.json
 
 # Local settings
 /mytester.*

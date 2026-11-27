@@ -106,7 +106,7 @@ final class Job
                     function (int $errno, string $errstr, string $errfile, int $errline): bool {
                         if ($this->reportDeprecations) {
                             $this->eventDispatcher->dispatch(
-                                new Events\DeprecationTriggered($errstr, $errfile, $errline)
+                                new Events\DeprecationTriggered($errstr, $errfile, $errline, $this)
                             );
                             return true;
                         }
@@ -138,6 +138,7 @@ final class Job
                 } catch (IncompleteTestException $e) {
                     $message = $e->getMessage() !== "" ? $e->getMessage() : "incomplete";
                     echo "Warning: $message\n";
+                    $this->eventDispatcher->dispatch(new Events\TestIncomplete($this));
                 } catch (AssertionFailedException $e) {
                     echo $e->getMessage();
                     $this->exception = $e;
