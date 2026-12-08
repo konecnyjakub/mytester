@@ -116,7 +116,7 @@ abstract class TestCase
         return 0;
     }
 
-    public function getRetryStrategy(string $methodName): ?RetryStrategy
+    protected function getRetryStrategy(string $methodName): ?RetryStrategy
     {
         if ($this->annotationsReader->hasAnnotation(static::ANNOTATION_FLAKY_TEST, static::class, $methodName)) {
             return new UntilSuccessRetryStrategy();
