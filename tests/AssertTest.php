@@ -63,7 +63,7 @@ final class AssertTest extends TestCase
             throw new \RuntimeException("abc", 1);
         }, \RuntimeException::class, "abc", 1);
         $this->assertNoException(static function () {
-            time();
+            time(); // @phpstan-ignore function.resultUnused
         });
         $this->assertOutput(static function () {
             echo "abc";
