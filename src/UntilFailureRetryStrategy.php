@@ -5,9 +5,13 @@ namespace MyTester;
 
 final readonly class UntilFailureRetryStrategy implements RetryStrategy
 {
-    public function shouldRetry(int $currentAttemptNumber, int $maxAttemptsNumber, JobResult $currentAttemptResult): bool
+    public function __construct(public int $maxRetries)
     {
-        if ($currentAttemptNumber >= $maxAttemptsNumber) {
+    }
+
+    public function shouldRetry(int $currentAttemptNumber, JobResult $currentAttemptResult): bool
+    {
+        if ($currentAttemptNumber >= $this->maxRetries) {
             return false;
         } elseif (in_array($currentAttemptResult, [JobResult::PASSED, JobResult::WARNING,], true)) {
             return true;

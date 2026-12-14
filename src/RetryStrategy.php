@@ -5,5 +5,5 @@ namespace MyTester;
 
 interface RetryStrategy
 {
-    public function shouldRetry(int $currentAttemptNumber, int $maxAttemptsNumber, JobResult $currentAttemptResult): bool;
+    public function shouldRetry(int $currentAttemptNumber, JobResult $currentAttemptResult): bool;
 }

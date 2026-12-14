@@ -2,6 +2,7 @@ Version 9.2.0-dev
 - added option to repeat a test until it fails
 - added support for GitLab requirements and code quality report (as results formatter)
 - added events TestIncomplete and TestFinishedWithoutAssertions
+- deprecated parameter $maxRetries of Job::__construct(), use parameter $retryStrategy instead
 
 Version 9.1.0
 - allowed setting base url for Nette\Application\LinkGenerator from Nette DIC extension

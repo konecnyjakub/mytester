@@ -17,18 +17,17 @@ final class UntilFailureRetryStrategyTest extends TestCase
 {
     public function testShouldRetry(): void
     {
-        $strategy = new UntilFailureRetryStrategy();
-        $this->assertFalse($strategy->shouldRetry(1, 0, JobResult::PASSED));
-        $this->assertFalse($strategy->shouldRetry(1, 0, JobResult::WARNING));
-        $this->assertFalse($strategy->shouldRetry(1, 0, JobResult::FAILED));
-        $this->assertFalse($strategy->shouldRetry(1, 0, JobResult::SKIPPED));
-        $this->assertTrue($strategy->shouldRetry(1, 2, JobResult::PASSED));
-        $this->assertTrue($strategy->shouldRetry(1, 2, JobResult::WARNING));
-        $this->assertFalse($strategy->shouldRetry(1, 2, JobResult::FAILED));
-        $this->assertFalse($strategy->shouldRetry(1, 2, JobResult::SKIPPED));
-        $this->assertFalse($strategy->shouldRetry(2, 2, JobResult::PASSED));
-        $this->assertFalse($strategy->shouldRetry(2, 2, JobResult::WARNING));
-        $this->assertFalse($strategy->shouldRetry(2, 2, JobResult::FAILED));
-        $this->assertFalse($strategy->shouldRetry(2, 2, JobResult::SKIPPED));
+        $this->assertFalse((new UntilFailureRetryStrategy(0))->shouldRetry(1, JobResult::PASSED));
+        $this->assertFalse((new UntilFailureRetryStrategy(0))->shouldRetry(1, JobResult::WARNING));
+        $this->assertFalse((new UntilFailureRetryStrategy(0))->shouldRetry(1, JobResult::FAILED));
+        $this->assertFalse((new UntilFailureRetryStrategy(0))->shouldRetry(1, JobResult::SKIPPED));
+        $this->assertTrue((new UntilFailureRetryStrategy(2))->shouldRetry(1, JobResult::PASSED));
+        $this->assertTrue((new UntilFailureRetryStrategy(2))->shouldRetry(1, JobResult::WARNING));
+        $this->assertFalse((new UntilFailureRetryStrategy(2))->shouldRetry(1, JobResult::FAILED));
+        $this->assertFalse((new UntilFailureRetryStrategy(2))->shouldRetry(1, JobResult::SKIPPED));
+        $this->assertFalse((new UntilFailureRetryStrategy(2))->shouldRetry(2, JobResult::PASSED));
+        $this->assertFalse((new UntilFailureRetryStrategy(2))->shouldRetry(2, JobResult::WARNING));
+        $this->assertFalse((new UntilFailureRetryStrategy(2))->shouldRetry(2, JobResult::FAILED));
+        $this->assertFalse((new UntilFailureRetryStrategy(2))->shouldRetry(2, JobResult::SKIPPED));
     }
 }

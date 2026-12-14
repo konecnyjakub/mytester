@@ -116,14 +116,14 @@ abstract class TestCase
         return 0;
     }
 
-    protected function getRetryStrategy(string $methodName): ?RetryStrategy
+    protected function getRetryStrategy(string $methodName): RetryStrategy
     {
         if ($this->annotationsReader->hasAnnotation(static::ANNOTATION_FLAKY_TEST, static::class, $methodName)) {
-            return new UntilSuccessRetryStrategy();
+            return new UntilSuccessRetryStrategy($this->getMaxRetries($methodName));
         } elseif ($this->annotationsReader->hasAnnotation(static::ANNOTATION_REPEAT_TEST, static::class, $methodName)) {
-            return new UntilFailureRetryStrategy();
+            return new UntilFailureRetryStrategy($this->getMaxRetries($methodName));
         }
-        return null;
+        return new NoRetryStrategy();
     }
 
     /**

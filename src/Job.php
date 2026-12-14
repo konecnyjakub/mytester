@@ -33,6 +33,7 @@ final class Job
     private(set) int $totalAssertions = 0;
     private(set) Throwable|null $exception = null;
     private EventDispatcherInterface $eventDispatcher;
+    public readonly RetryStrategy $retryStrategy;
 
     /**
      * @param Closure $callback Task
@@ -46,8 +47,25 @@ final class Job
         public readonly string $dataSetName = "",
         public readonly bool $reportDeprecations = true,
         public readonly int $maxRetries = 0,
-        public readonly ?RetryStrategy $retryStrategy = new UntilSuccessRetryStrategy()
+        ?RetryStrategy $retryStrategy = null
     ) {
+        if ($retryStrategy === null) {
+            if ($this->maxRetries === 0) {
+                $retryStrategy = new NoRetryStrategy();
+            } else {
+                trigger_error(
+                    sprintf(
+                        "Calling %s with %s > 0 is deprecated, use parameter %s instead",
+                        __METHOD__,
+                        "\$maxRetries",
+                        "\$retryStrategy"
+                    ),
+                    E_USER_DEPRECATED
+                );
+                $retryStrategy = new UntilSuccessRetryStrategy($this->maxRetries);
+            }
+        }
+        $this->retryStrategy = $retryStrategy;
     }
 
     protected function getNameWithDataSet(): string
@@ -159,8 +177,7 @@ final class Job
             }
             $this->result = JobResult::fromJob($this);
             if (
-                $this->retryStrategy === null ||
-                !$this->retryStrategy->shouldRetry($attemptNumber, $this->maxRetries, $this->result)
+                !$this->retryStrategy->shouldRetry($attemptNumber, $this->result)
             ) {
                 break;
             }
