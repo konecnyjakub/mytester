@@ -550,6 +550,14 @@ If you want to get warnings (deprecations, no assertions and incomplete tests) i
 
 By default, it creates a file named gl-code-quality-mytester.json.
 
+With
+
+```bash
+./vendor/bin/mytester tests/unit --results github
+```
+
+GitHub Actions annotations will be printed, only failed tests and (any kind of) warnings will be reported.
+
 If you want to change the file for output with format JUnit, GitLab Requirements or GitLab Code Quality or want to print the results into a file with formats TAP and TestBox, just append it after the formatter's name.
 
 ```bash
