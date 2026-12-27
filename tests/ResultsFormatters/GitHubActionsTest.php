@@ -39,7 +39,11 @@ final class GitHubActionsTest extends TestCase
         $outputFormatter->reportTestCaseFinished(new TestSuiteFinished($testCase3));
         $outputFormatter->reportTestsFinished(new TestsFinished([]));
         $result = $outputFormatter->render();
-        $result = (string) preg_replace('/[0-9]+ ms\)/', "1 ms)", $result);
+        $result = str_replace(
+            "D%3A\a\mytester\mytester\\tests\ResultsFormatters\\",
+            "tests/ResultsFormatters/",
+            $result
+        ); // this is necessary on Windows
         $this->assertMatchesFile(__DIR__ . "/github_output.txt", $result);
     }
 
