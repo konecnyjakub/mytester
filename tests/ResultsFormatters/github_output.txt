@@ -1,0 +1,8 @@
+
+::warning file=tests/ResultsFormatters/TestCaseOne.php,line=30,title=Skipped MyTester\ResultsFormatters\TestCaseOne%3A%3AtestThree
+::error file=tests/ResultsFormatters/TestCaseTwo.php,line=23,title=MyTester\ResultsFormatters\TestCaseTwo%3A%3AtestTwo failed::Test 1 failed. The value is not true.
+::warning file=tests/ResultsFormatters/TestCaseTwo.php,line=28,title=MyTester\ResultsFormatters\TestCaseTwo%3A%3AtestThree passed with warning::Warning: No assertions were performed.%0A
+::warning file=tests/ResultsFormatters/TestCaseThree.php,line=18,title=Skipped MyTester\ResultsFormatters\TestCaseThree%3A%3AtestOne::abc
+::warning file=tests/ResultsFormatters/TestCaseThree.php,line=23,title=MyTester\ResultsFormatters\TestCaseThree%3A%3AtestTwo passed with warning::Warning: incomplete%0A
+::error file=tests/ResultsFormatters/TestCaseThree.php,line=30,title=MyTester\ResultsFormatters\TestCaseThree%3A%3AtestDataProvider with data set first failed::Test 1 failed. 1 is not greater than 2.
+::error file=tests/ResultsFormatters/TestCaseThree.php,line=30,title=MyTester\ResultsFormatters\TestCaseThree%3A%3AtestDataProvider with data set (2%2C def) failed::Test 1 failed. 2 is not greater than 2.

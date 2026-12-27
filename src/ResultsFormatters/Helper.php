@@ -19,6 +19,7 @@ final class Helper
         "testdox" => TestDox::class,
         "gitlab-requirements" => GitLabRequirements::class,
         "gitlab-codequality" => GitLabCodeQuality::class,
+        "github" => GitHubActions::class,
     ];
 
     private function __construct()
