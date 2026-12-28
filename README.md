@@ -99,6 +99,130 @@ final class Tests extends \MyTester\TestCase
 }
 ```
 
+#### Assertions
+
+An important part of a test method is assertions (verifying that actual results meet the expected ones). For that, the class TestCase provides a good number of methods whose names start with assert (technically they come from trait TAssertions).
+
+##### assertSame(mixed $expected, mixed $actual)
+
+Checks that both values are the same, use operator ===
+
+##### assertNotSame(mixed $expected, mixed $actual)
+
+Checks that the values are not the same, use operator !==
+
+##### assertGreaterThan(int|float $expected, int|float $actual)
+
+Checks that $actual is greater than $expected
+
+##### assertLessThan(int|float $expected, int|float $actual)
+
+Checks that $actual is less than $expected
+
+##### assertTrue(bool $actual)
+
+Checks that $actual is true
+
+##### assertTruthy(mixed $actual)
+
+Checks that the expression is true (when converted to boolean)
+
+##### assertFalse(bool $actual)
+
+Checks that $actual is false
+
+##### assertFalsey(mixed $actual)
+
+Checks that the expression is false (when converted to boolean)
+
+##### assertNull(mixed $actual)
+
+Checks that $actual is null
+
+##### assertNotNull(mixed $actual)
+
+Checks that $actual is not null
+
+##### assertContains(string|array $needle, string|array $actual)
+
+Checks that $actual contains $needle
+
+##### assertNotContains(string|array $needle, string|array $actual)
+
+Checks that $actual does not contain $needle
+
+##### assertCount(int $count, array|Countable $value)
+
+Checks that $value contains $count items
+
+##### assertNotCount(int $count, array|Countable $value)
+
+Checks that $value does not contain $count items
+
+##### assertType(string|object $expected, mixed $value)
+
+Checks that $value is of type $type, accepts both primitive types and class/interface names
+
+##### assertThrowsException(callable $callback, string $className, ?string $message = null, ?int $code = null)
+
+Checks that $callback throws exception of type $className (or any of its children), if $message and/or $code are provided, those have to match too
+
+##### assertNoException(callable $callback)
+
+Checks that $callback throws no exception
+
+##### assertOutput(callable $callback, string $expected)
+
+Checks that $callback prints $expected
+
+##### assertMatchesRegExp(string $expected, string $actual)
+
+Checks that $actual matches regular expression $expected
+
+##### assertMatchesFile(string $filename, string $actual)
+
+Checks that content of file $filename is $actual
+
+##### assertArrayOfType(string|object $expected, array $actual)
+
+Checks that $actual is an array consisting only of values of type $actual
+
+##### assertTriggersDeprecation(callable $callback, string $expected = "")
+
+Checks that $callback triggers a deprecation (either with function trigger_error or Deprecated attribute), optionally a specific message can be checked with $expected
+
+##### assertTriggersNoDeprecation(callable $callback)
+
+Checks that $callback does not trigger any deprecation (either with function trigger_error or Deprecated attribute)
+
+##### assertArrayHasKey(string|int $key, array|ArrayAccess $array)
+
+Checks that $array contains key $key
+
+##### assertArrayNotHasKey(string|int $key, array|ArrayAccess $array)
+
+Checks that $array does not contain key $key
+
+##### assertSameSize(Countable|array $expected, Countable|array $actual)
+
+Checks that $actual has the same size as $expected
+
+##### assertFileExists(string $fileName)
+
+Checks that file $fileName exists
+
+##### assertFileNotExists(string $fileName)
+
+Checks that file $fileName does not exist
+
+##### assertDirectoryExists(string $directoryName)
+
+Checks that directory $directoryName exists
+
+##### assertDirectoryNotExists(string $directoryName)
+
+Checks that directory $directoryName does not exist
+
 #### Parameters for test methods
 
 Test methods of TestCase descendants can take one or more parameters. You can provide a name of a public method from the class which returns an array or an iterable object with DataProvider attribute. Example:
