@@ -4,4 +4,6 @@ It is now possible to generate GitLab requirements and code quality reports. Res
 
 There are new events TestIncomplete and TestFinishedWithoutAssertions which event subscribers (extensions and result formatters) can now add listeners for.
 
+Extension turbocov can now be used for collecting code coverage.
+
 For complete list of changes since previous version, see CHANGELOG.md.

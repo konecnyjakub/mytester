@@ -56,7 +56,7 @@ Run script mytester:
 ./vendor/bin/mytester
 ```
 
-By default, My Tester reports total number of tests run; number of tests that passed, passed with warnings, failed or were skipped and the time it took to run all tests. If any tests failed or were skipped, the reason for it is shown. If PHP extension pcov or xdebug is enabled, it also reports % of source code that is covered by your tests.
+By default, My Tester reports total number of tests run; number of tests that passed, passed with warnings, failed or were skipped and the time it took to run all tests. If any tests failed or were skipped, the reason for it is shown. If PHP extension turbocov, pcov or xdebug is enabled, it also reports % of source code that is covered by your tests.
 
 Usage
 -----
@@ -696,7 +696,7 @@ You can use the argument multiple times to for example write the results into co
 
 ### Code coverage
 
-My Tester automatically generates report % of code coverage when possible. It is done in class MyTester\Tester, so it is available in the provided script *vendor/bin/mytester* and our extension for Nette DI container (see below). You just need to run the script with pcov or (alternatively) xdebug extension enabled. pcov is highly recommended as it was created specifically for this purpose and does not have the overhead of a debugger. 
+My Tester automatically generates report % of code coverage when possible. It is done in class MyTester\Tester, so it is available in the provided script *vendor/bin/mytester* and our extension for Nette DI container (see below). You just need to run the script with pcov or (alternatively) turbocov or xdebug extension enabled. pcov or turbocov is highly recommended as it was created specifically for this purpose and does not have the overhead of a debugger. 
 
 It is also able to generate full code coverage reports. Supported formats are Cobertura and text. Just pass argument *--coverage* to the script, the value is generally the name of the format in lower case. Both of them put the report into a file, for Cobertura it is coverage.xml, for text coverage.txt.
 

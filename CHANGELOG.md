@@ -3,6 +3,7 @@ Version 9.2.0-dev
 - added support for GitLab requirements and code quality report and GitHub Actions annotations (as results formatters)
 - added events TestIncomplete and TestFinishedWithoutAssertions
 - deprecated parameter $maxRetries of Job::__construct(), use parameter $retryStrategy instead
+- added turbocov as engine for code coverage
 
 Version 9.1.0
 - allowed setting base url for Nette\Application\LinkGenerator from Nette DIC extension

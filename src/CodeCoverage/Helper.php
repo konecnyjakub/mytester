@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace MyTester\CodeCoverage;
 
 use MyTester\CodeCoverage\Engines\PcovEngine;
+use MyTester\CodeCoverage\Engines\TurbocovEngine;
 use MyTester\CodeCoverage\Engines\XDebugEngine;
 use MyTester\CodeCoverage\Formatters\CoberturaFormatter;
 use MyTester\CodeCoverage\Formatters\PercentFormatter;
@@ -19,6 +20,7 @@ final class Helper
      * @var array<string, class-string<CodeCoverageEngine>>
      */
     public static array $defaultEngines = [
+        "turbocov" => TurbocovEngine::class,
         "pcov" => PcovEngine::class,
         "xdebug" => XDebugEngine::class,
     ];
