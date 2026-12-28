@@ -8,6 +8,7 @@
   <arg name="basepath" value="."/>
   <exclude-pattern>*/vendor/*</exclude-pattern>
   <exclude-pattern>*/temp/*</exclude-pattern>
+  <exclude-pattern>*/stubs/*</exclude-pattern>
   <rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
   <rule ref="Generic.Classes.DuplicateClassName"/>
   <rule ref="Generic.CodeAnalysis">
