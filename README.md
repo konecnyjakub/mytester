@@ -105,11 +105,11 @@ An important part of a test method is assertions (verifying that actual results 
 
 ##### assertSame(mixed $expected, mixed $actual)
 
-Checks that both values are the same, use operator ===
+Checks that both values are the same, uses operator ===
 
 ##### assertNotSame(mixed $expected, mixed $actual)
 
-Checks that the values are not the same, use operator !==
+Checks that the values are not the same, uses operator !==
 
 ##### assertGreaterThan(int|float $expected, int|float $actual)
 
