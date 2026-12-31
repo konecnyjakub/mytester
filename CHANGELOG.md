@@ -1,4 +1,4 @@
-Version 8.5.0-dev
+Version 8.5.0
 - added option to repeat a test until it fails
 - added support for GitLab requirements and code quality report and GitHub Actions annotations (as results formatters)
 - added events TestIncomplete and TestFinishedWithoutAssertions
