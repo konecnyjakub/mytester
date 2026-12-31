@@ -33,6 +33,12 @@ Version 9.0.0
 - added TUser
 - allowed generating a new Nette DI container without overriding the stored one
 
+Version 8.5.0
+- added option to repeat a test until it fails
+- added support for GitLab requirements and code quality report and GitHub Actions annotations (as results formatters)
+- added events TestIncomplete and TestFinishedWithoutAssertions
+- added turbocov as engine for code coverage
+
 Version 8.4.0
 - allowed setting base url for Nette\Application\LinkGenerator from Nette DIC extension
 - added arguments --bootstrap and --list-test-suites for mytester.php
