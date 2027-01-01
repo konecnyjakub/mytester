@@ -358,7 +358,7 @@ trait TAssertions
     }
 
     /**
-     * Is $actual an array consisting only of values of type $actual
+     * Is $actual an array consisting only of values of type $expected
      *
      * @param mixed[] $actual
      */

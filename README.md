@@ -50,6 +50,12 @@ Update Composer's autoloader:
 composer dump-autoload
 ```
 
+Or if you do not want to set up and update Composer's autoloader, just add *nette/robot-loader* to your (dev) dependencies:
+
+```bash
+composer require nette/robot-loader --dev
+```
+
 Run script mytester:
 
 ```bash
@@ -185,7 +191,7 @@ Checks that content of file $filename is $actual
 
 ##### assertArrayOfType(string|object $expected, array $actual)
 
-Checks that $actual is an array consisting only of values of type $actual
+Checks that $actual is an array consisting only of values of type $expected
 
 ##### assertTriggersDeprecation(callable $callback, string $expected = "")
 
@@ -265,7 +271,7 @@ final class Tests extends MyTester\TestCase
 }
 ```
 
-In the example both test methods will be run 2 times, first time with parameters "abc" a 1, second time with "abcd" and 2.
+In the example both test methods will be run 2 times, first time with parameters "abc" and 1, second time with "abcd" and 2.
 
 If a test method with data set fails, the faulty data set is shown along the test method name. It is possible to name a data set so the name is shown instead of the whole data, it is done by providing a string index to the element.
 
@@ -334,7 +340,7 @@ declare(strict_types=1);
 use MyTester\Attributes\Data;
 
 final class Tests extends \MyTester\TestCase {
-    #[Data(["abc", 1, ]]
+    #[Data(["abc", 1, ])]
     #[Data(["abcd", 2, ])]
     public function testParams(string $text, int $number): void
     {
@@ -388,7 +394,7 @@ final class Tests extends MyTester\TestCase
 }
 ```
 
-If you want to discover which tests are flaky, you can use attribute Retry which repeats the test for specified number of times or until it fails.
+If you want to discover which tests are flaky, you can use attribute Repeat which repeats the test for specified number of times or until it fails.
 
 ```php
 <?php
@@ -426,7 +432,7 @@ final class Tests extends MyTester\TestCase
 }
 ```
 
-. You can also add conditions when the test should be skipped. For that you need to use a specific attribute. One supported is RequiresPhpVersion, if your version of PHP is lesser than its value, the test is skipped. You can also use attribute RequiresPhpExtension where the test will be skipped when that extension is not loaded. If you use attribute RequiresSapi, the test will not be executed if the current sapi is different. With attribute RequiresOsFamily, you can skip a test if tests are run on a different OS family (taken from constant PHP_OS_FAMILY). With attribute RequiresPackage you can skip a test if a Composer package is not installed; if you have installed package composer/semver, you can also pass a version constraint as second parameter. Attribute RequiresEnvVariable allows skipping a test if an env variable is not set, optionally you can also provide value that it should have. Skipped tests are shown in output. Examples:
+You can also add conditions when the test should be skipped. For that you need to use a specific attribute. One supported is RequiresPhpVersion, if your version of PHP is lesser than its value, the test is skipped. You can also use attribute RequiresPhpExtension where the test will be skipped when that extension is not loaded. If you use attribute RequiresSapi, the test will not be executed if the current sapi is different. With attribute RequiresOsFamily, you can skip a test if tests are run on a different OS family (taken from constant PHP_OS_FAMILY). With attribute RequiresPackage you can skip a test if a Composer package is not installed; if you have installed package composer/semver, you can also pass a version constraint as second parameter. Attribute RequiresEnvVariable allows skipping a test if an env variable is not set, optionally you can also provide value that it should have. Skipped tests are shown in output. Examples:
 
 ```php
 <?php
@@ -457,7 +463,7 @@ final class Tests extends MyTester\TestCase
 
 Attributes RequiresPhpExtension and RequiresEnvVariable can be used multiple times on one method/class. If multiple conditions are provided, all have to be met, otherwise the test will be skipped.
 
-If the condition is too complicated (or you don't want to use an attribute for any reason), use can call method markTestSkipped from the test method. It optionally accepts a message explaining why it is skipped.
+If the condition is too complicated (or you don't want to use an attribute for any reason), you can call method markTestSkipped from the test method. It optionally accepts a message explaining why it is skipped.
 
 ```php
 <?php
@@ -625,7 +631,7 @@ Automated tests runner can print results with colors, but it is not enabled by d
 
 It is possible to display results of tests in a different format and for some formats even put them into a file that can be processed by your continuous integration system, just pass argument *--results* to the script. Supported formats at the moment are JUnit, TAP and TextDox (value is name of the format lower cased).
 
-JUnit prints the results into file junit.xml, TAP and TestBox by default show the results in console/terminal. TestDox uses custom names set by attributes TestSuite/Test if they are set, otherwise just class name and method name.
+JUnit prints the results into file junit.xml, TAP and TestDox by default show the results in console/terminal. TestDox uses custom names set by attributes TestSuite/Test if they are set, otherwise just class name and method name.
 
 ```bash
 ./vendor/bin/mytester tests/unit --results junit
@@ -682,7 +688,7 @@ With
 
 GitHub Actions annotations will be printed, only failed tests and (any kind of) warnings will be reported.
 
-If you want to change the file for output with format JUnit, GitLab Requirements or GitLab Code Quality or want to print the results into a file with formats TAP and TestBox, just append it after the formatter's name.
+If you want to change the file for output with format JUnit, GitLab Requirements or GitLab Code Quality or want to print the results into a file with formats TAP and TestDox, just append it after the formatter's name.
 
 ```bash
 ./vendor/bin/mytester tests/unit --results junit:custom_name.xml
@@ -698,7 +704,7 @@ You can use the argument multiple times to for example write the results into co
 
 My Tester automatically generates report % of code coverage when possible. It is done in class MyTester\Tester, so it is available in the provided script *vendor/bin/mytester* and our extension for Nette DI container (see below). You just need to run the script with pcov or (alternatively) turbocov or xdebug extension enabled. pcov or turbocov is highly recommended as it was created specifically for this purpose and does not have the overhead of a debugger. 
 
-If you use turboc, make sure that it is properly configured because unlike with pcov, you have to set paths for your sources. See https://github.com/shipmonk-rnd/turbocov/ for details. There is no point in configuring xdebug or turbocov to collect branch code coverage data because My Tester cannot use it at the moment.
+If you use turbocov, make sure that it is properly configured because unlike with pcov, you have to set paths for your sources. See https://github.com/shipmonk-rnd/turbocov/ for details. There is no point in configuring xdebug or turbocov to collect branch code coverage data because My Tester cannot use it at the moment.
 
 It is also able to generate full code coverage reports. Supported formats are Cobertura and text. Just pass argument *--coverage* to the script, the value is generally the name of the format in lower case. Both of them put the report into a file, for Cobertura it is coverage.xml, for text coverage.txt.
 
@@ -769,7 +775,7 @@ declare(strict_types=1);
 $container->getByType(MyTester\Tester::class)->execute();
 ```
 
-The extension expects your test cases to be place in *your_project_root/tests*. If they are in a different folder, you have to add folder parameter to the extension:
+The extension expects your test cases to be placed in *your_project_root/tests*. If they are in a different folder, you have to add folder parameter to the extension:
 
 ```neon
 mytester:
@@ -788,7 +794,7 @@ mytester:
         - def
 ```
 
-. If you want to exclude test suite from certain subfolders of the base folder, just use parameter filterExceptFolders.
+If you want to exclude test suite from certain subfolders of the base folder, just use parameter filterExceptFolders.
 
 ```neon
 mytester:
