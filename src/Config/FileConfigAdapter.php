@@ -16,7 +16,10 @@ final class FileConfigAdapter extends BaseFileConfigAdapter
     {
         parent::__construct($basePath);
         $this->adapters[] = new NeonFileConfigAdapter($this->basePath);
+        $this->adapters[] = new TomlFileConfigAdapter($this->basePath);
         $this->adapters[] = new YamlFileConfigAdapter($this->basePath);
+        $this->adapters[] = new JsonlFileConfigAdapter($this->basePath);
+        $this->adapters[] = new IniFileConfigAdapter($this->basePath);
     }
 
     public function getPriority(): int

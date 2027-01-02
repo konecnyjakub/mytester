@@ -1,3 +1,6 @@
+Version 9.2.0+dev
+- fixed toml, json and ini config files not being used
+
 Version 9.2.0
 - added option to repeat a test until it fails
 - added support for GitLab requirements and code quality report and GitHub Actions annotations (as results formatters)
