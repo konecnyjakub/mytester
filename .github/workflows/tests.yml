@@ -18,11 +18,23 @@ jobs:
                 os:
                     - ubuntu-latest
                     - windows-latest
+                coverage-driver:
+                    - pcov
+                    - turbocov
+                exclude:
+                    - { os: 'windows-latest', coverage-driver: 'turbocov' }
         steps:
             - uses: actions/checkout@v6
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
-                  tools: composer, phing
-                  coverage: pcov
+                  # setup-php does not support turbocov yet, it has to be installed by pie
+                  tools: composer, phing, pie
+                  coverage: ${{ matrix.coverage-driver == 'turbocov' && 'none' || matrix.coverage-driver }}
+                  ini-values: ${{ matrix.coverage-driver == 'turbocov' && 'turbocov.collect_paths=src' || '' }}
+            - name: Install turbocov
+              if: matrix.coverage-driver == 'turbocov'
+              run: |
+                  sudo pie install shipmonk/turbocov
+                  php --ri turbocov
             - run: phing test
