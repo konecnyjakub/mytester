@@ -109,125 +109,37 @@ final class Tests extends \MyTester\TestCase
 
 An important part of a test method is assertions (verifying that actual results meet the expected ones). For that, the class TestCase provides a good number of methods whose names start with assert (technically they come from trait TAssertions).
 
-##### assertSame(mixed $expected, mixed $actual)
-
-Checks that both values are the same, uses operator ===
-
-##### assertNotSame(mixed $expected, mixed $actual)
-
-Checks that the values are not the same, uses operator !==
-
-##### assertGreaterThan(int|float $expected, int|float $actual)
-
-Checks that $actual is greater than $expected
-
-##### assertLessThan(int|float $expected, int|float $actual)
-
-Checks that $actual is less than $expected
-
-##### assertTrue(bool $actual)
-
-Checks that $actual is true
-
-##### assertTruthy(mixed $actual)
-
-Checks that the expression is true (when converted to boolean)
-
-##### assertFalse(bool $actual)
-
-Checks that $actual is false
-
-##### assertFalsey(mixed $actual)
-
-Checks that the expression is false (when converted to boolean)
-
-##### assertNull(mixed $actual)
-
-Checks that $actual is null
-
-##### assertNotNull(mixed $actual)
-
-Checks that $actual is not null
-
-##### assertContains(string|array $needle, string|array $actual)
-
-Checks that $actual contains $needle
-
-##### assertNotContains(string|array $needle, string|array $actual)
-
-Checks that $actual does not contain $needle
-
-##### assertCount(int $count, array|Countable $value)
-
-Checks that $value contains $count items
-
-##### assertNotCount(int $count, array|Countable $value)
-
-Checks that $value does not contain $count items
-
-##### assertType(string|object $expected, mixed $value)
-
-Checks that $value is of type $type, accepts both primitive types and class/interface names
-
-##### assertThrowsException(callable $callback, string $className, ?string $message = null, ?int $code = null)
-
-Checks that $callback throws exception of type $className (or any of its children), if $message and/or $code are provided, those have to match too
-
-##### assertNoException(callable $callback)
-
-Checks that $callback throws no exception
-
-##### assertOutput(callable $callback, string $expected)
-
-Checks that $callback prints $expected
-
-##### assertMatchesRegExp(string $expected, string $actual)
-
-Checks that $actual matches regular expression $expected
-
-##### assertMatchesFile(string $filename, string $actual)
-
-Checks that content of file $filename is $actual
-
-##### assertArrayOfType(string|object $expected, array $actual)
-
-Checks that $actual is an array consisting only of values of type $expected
-
-##### assertTriggersDeprecation(callable $callback, string $expected = "")
-
-Checks that $callback triggers a deprecation (either with function trigger_error or Deprecated attribute), optionally a specific message can be checked with $expected
-
-##### assertTriggersNoDeprecation(callable $callback)
-
-Checks that $callback does not trigger any deprecation (either with function trigger_error or Deprecated attribute)
-
-##### assertArrayHasKey(string|int $key, array|ArrayAccess $array)
-
-Checks that $array contains key $key
-
-##### assertArrayNotHasKey(string|int $key, array|ArrayAccess $array)
-
-Checks that $array does not contain key $key
-
-##### assertSameSize(Countable|array $expected, Countable|array $actual)
-
-Checks that $actual has the same size as $expected
-
-##### assertFileExists(string $fileName)
-
-Checks that file $fileName exists
-
-##### assertFileNotExists(string $fileName)
-
-Checks that file $fileName does not exist
-
-##### assertDirectoryExists(string $directoryName)
-
-Checks that directory $directoryName exists
-
-##### assertDirectoryNotExists(string $directoryName)
-
-Checks that directory $directoryName does not exist
+| Method                                                                                                   | Description                                                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| assertSame(mixed $expected, mixed $actual)                                                               | Checks that both values are the same, uses operator ===                                                                                                                |
+| assertNotSame(mixed $expected, mixed $actual)                                                            | Checks that the values are not the same, uses operator !==                                                                                                             |
+| assertGreaterThan(int\|float $expected, int\|float $actual)                                              | Checks that $actual is greater than $expected                                                                                                                          |
+| assertLessThan(int\|float $expected, int\|float $actual)                                                 | Checks that $actual is less than $expected                                                                                                                             |
+| assertTrue(bool $actual)                                                                                 | Checks that $actual is true                                                                                                                                            |
+| assertTruthy(mixed $actual)                                                                              | Checks that the expression is true (when converted to boolean)                                                                                                         |
+| assertFalse(bool $actual)                                                                                | Checks that $actual is false                                                                                                                                           |
+| assertFalsey(mixed $actual)                                                                              | Checks that the expression is false (when converted to boolean)                                                                                                        |
+| assertNull(mixed $actual)                                                                                | Checks that $actual is null                                                                                                                                            |
+| assertNotNull(mixed $actual)                                                                             | Checks that $actual is not null                                                                                                                                        |
+| assertContains(string\|array $needle, string\|array $actual)                                             | Checks that $actual contains $needle                                                                                                                                   |
+| assertCount(int $count, array\|Countable $value)                                                         | Checks that $value contains $count items                                                                                                                               |
+| assertNotCount(int $count, array\|Countable $value)                                                      | Checks that $value does not contain $count items                                                                                                                       |
+| assertType(string\|object $expected, mixed $value)                                                       | Checks that $value is of type $type, accepts both primitive types and class/interface names                                                                            |
+| assertThrowsException(callable $callback, string $className, ?string $message = null, ?int $code = null) | Checks that $callback throws exception of type $className (or any of its children), if $message and/or $code are provided, those have to match too                     |
+| assertNoException(callable $callback)                                                                    | Checks that $callback throws no exception                                                                                                                              |
+| assertOutput(callable $callback, string $expected)                                                       | Checks that $callback prints $expected                                                                                                                                 |
+| assertMatchesRegExp(string $expected, string $actual)                                                    | Checks that $actual matches regular expression $expected                                                                                                               |
+| assertMatchesFile(string $filename, string $actual)                                                      | Checks that content of file $filename is $actual                                                                                                                       |
+| assertArrayOfType(string\|object $expected, array $actual)                                               | Checks that $actual is an array consisting only of values of type $expected                                                                                            |
+| assertTriggersDeprecation(callable $callback, string $expected = "")                                     | Checks that $callback triggers a deprecation (either with function trigger_error or Deprecated attribute), optionally a specific message can be checked with $expected |
+| assertTriggersNoDeprecation(callable $callback)                                                          | Checks that $callback does not trigger any deprecation (either with function trigger_error or Deprecated attribute)                                                    |
+| assertArrayHasKey(string\|int $key, array\|ArrayAccess $array)                                           | Checks that $array contains key $key                                                                                                                                   |
+| assertArrayNotHasKey(string\|int $key, array\|ArrayAccess $array)                                        | Checks that $array does not contain key $key                                                                                                                           |
+| assertSameSize(Countable\|array $expected, Countable\|array $actual)                                     | Checks that $actual has the same size as $expected                                                                                                                     |
+| assertFileExists(string $fileName)                                                                       | Checks that file $fileName exists                                                                                                                                      |
+| assertFileNotExists(string $fileName)                                                                    | Checks that file $fileName does not exist                                                                                                                              |
+| assertDirectoryExists(string $directoryName)                                                             | Checks that directory $directoryName exists                                                                                                                            |
+| assertDirectoryNotExists(string $directoryName)                                                          | Checks that directory $directoryName does not exist                                                                                                                    |
 
 #### Parameters for test methods
 
@@ -247,7 +159,7 @@ final class Tests extends MyTester\TestCase
         $this->assertContains("a", $text);
         $this->assertGreaterThan(0, $number);
     }
-    
+
     #[DataProvider("dataProviderIterator")]
     public function testParamsIterator(string $text, int $number):void
     {
@@ -331,7 +243,6 @@ final class Tests extends \MyTester\TestCase {
 ```
 
 If you do not want to define a method which returns the data sets, you can just use attribute Data. Unlike other similar attributes it can be used multiple times on a method and each instance define 1 data set. But it is not possible to name data sets this way. Example:
-
 
 ```php
 <?php
@@ -516,6 +427,7 @@ final class Tests extends MyTester\TestCase
     }
 }
 ```
+
 #### Tests without assertions
 
 By default, if a test method performs no assertions, it is reported as passed with warnings. If you do not set a different results formatter (see below), it will print a warning `Method name passed with warning: No assertions were performed.`. It is possible to suppress that warning by adding attribute NoAssertions on a test method or the whole class, then it is reported as passed (assuming there are no other issues). Example:
@@ -646,7 +558,6 @@ JUnit prints the results into file junit.xml, TAP and TestDox by default show th
 ```
 
 It is also possible to generate a GitLab requirements report. Firstly, you have to specify which requirements a test method is supposed to check via attribute GitLabRequirements
-
 
 ```php
 <?php
@@ -838,7 +749,7 @@ declare(strict_types=1);
 final class Tests extends MyTester\TestCase
 {
     use \MyTester\Bridges\NetteDI\TCompiledContainer;
-    
+
     public function testService(): void
     {
         $service = $this->getService(\App\Model\MyClass::class);
@@ -856,7 +767,7 @@ declare(strict_types=1);
 final class Tests extends MyTester\TestCase
 {
     use \MyTester\Bridges\NetteDI\TCompiledContainer;
-    
+
     public function testService(): void
     {
         $config = [...];
@@ -874,7 +785,7 @@ declare(strict_types=1);
 final class Tests extends MyTester\TestCase
 {
     use \MyTester\Bridges\NetteDI\TCompiledContainer;
-    
+
     public function testService(): void
     {
         $config = [...];
@@ -892,7 +803,7 @@ declare(strict_types=1);
 final class Tests extends MyTester\TestCase
 {
     use \MyTester\Bridges\NetteApplication\TComponent;
-    
+
     public function testRender(): void
     {
         $component = new \Nette\Application\UI\Component();
